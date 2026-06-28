@@ -70,7 +70,7 @@
   .dd-item:hover { background: var(--color-background-secondary); }
   .main-hero { background: var(--color-theme-dark); padding: 8px 28px 12px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
   .main-logo { width: 40px; height: 40px; border-radius: 50%; background: var(--color-theme); display: flex; align-items: center; justify-content: center; }
-  .main-logo i { font-size: 20px; color: var(--color-theme-accent); }
+  .main-logo .tree-emoji { font-size: 20px; line-height: 1; }
   .main-title { font-size: 17px; font-weight: 500; color: var(--color-theme-light); margin-top: 4px; }
   .main-sub { font-size: 10px; color: rgba(192,221,151,0.65); margin-bottom: 8px; }
   .search-row { display: flex; gap: 6px; width: 100%; }
@@ -276,14 +276,17 @@
       <div class="main-topbar">
         <button class="dots-btn" onclick="toggleDD()"><i class="ti ti-dots-vertical"></i></button>
         <div class="dropdown" id="dropdown">
-          <div class="dd-item" onclick="goTo('tracker-login')"><i class="ti ti-clipboard-list" style="font-size:15px;color:#3B6D11"></i> Tracker login</div>
           <div class="dd-item" onclick="goTo('sponsor-login')"><i class="ti ti-heart" style="font-size:15px;color:var(--color-theme)"></i> Sponsor login</div>
+          <div class="dd-item" onclick="goTo('tracker-login')"><i class="ti ti-clipboard-list" style="font-size:15px;color:#3B6D11"></i> Tracker login</div>
+          <div class="dd-item" onclick="goTo('admin-login')"><i class="ti ti-shield-lock" style="font-size:15px;color:#7c3aed"></i> Administrator login</div>
+          <div class="dd-item" onclick="goTo('tracker-enroll')"><i class="ti ti-clipboard-list" style="font-size:15px;color:#3B6D11"></i> Tracker enrollment</div>
+          <div class="dd-item" onclick="goTo('sponsor-enroll')"><i class="ti ti-heart" style="font-size:15px;color:var(--color-theme)"></i> Sponsor enrollment</div>
           <div class="dd-item" onclick="goTo('about')"><i class="ti ti-info-circle" style="font-size:15px;color:#666"></i> About</div>
         </div>
       </div>
       
       <div class="main-hero">
-        <div class="main-logo"><i class="ti ti-tree"></i></div>
+        <div class="main-logo"><div class="tree-emoji">🌴</div></div>
         <div class="main-title">Our Tree Tracker</div>
         <div class="main-sub">Monitoring ensures Good Health</div>
         <div class="search-row">
@@ -471,7 +474,7 @@
     <!-- ⑧ TREE PROFILE (public, read-only) -->
     <div class="page" id="page-profile">
       <div class="topbar"><button class="back-btn" id="profile-back-btn" onclick="profileBack()"><i class="ti ti-arrow-left"></i></button><span class="topbar-title" id="profile-id-label">625008-01-001</span></div>
-      <div class="hero"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#2d5a1b,#3B6D11,#1e3d0f);"></div><div class="hero-overlay"></div><div class="hero-badge"><div class="hero-dot"></div>Healthy</div><div class="hero-title"><h1>Neem Tree #0042</h1><p><i class="ti ti-map-pin" style="font-size:10px"></i> Anna Nagar, Chennai</p></div></div>
+      <div class="hero"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#2d5a1b,#3B6D11,#1e3d0f);"></div><div class="hero-overlay"></div><div class="hero-badge"><div class="hero-dot"></div>Healthy</div><div class="hero-title"><h1>Neem Tree #0042 <button class="edit-btn" onclick="event.stopPropagation();goTo('admin-edit-tree')" style="background:rgba(255,255,255,0.15);border:none;border-radius:6px;color:#fff;cursor:pointer;font-size:11px;padding:3px 8px;vertical-align:middle;margin-left:6px;"><i class="ti ti-edit"></i> Edit</button></h1><p><i class="ti ti-map-pin" style="font-size:10px"></i> Anna Nagar, Chennai</p></div></div>
       <div class="scrollable" style="padding:12px 14px 20px;">
         <div class="stats-row"><div class="stat-card"><div class="stat-label">Height</div><div class="stat-value">8.4<span class="stat-unit"> m</span></div></div><div class="stat-card"><div class="stat-label">Diameter</div><div class="stat-value">22<span class="stat-unit"> cm</span></div></div><div class="stat-card"><div class="stat-label">Logs</div><div class="stat-value">14</div></div></div>
         <div class="health-bar-wrap"><div class="health-label"><span>Health score</span><span style="color:#3B6D11;font-weight:500">82 / 100</span></div><div class="health-bar"><div class="health-fill"></div></div></div>
@@ -575,7 +578,25 @@
       </div></div>
     </div>
 
-    <!-- ⑮ ABOUT -->
+    <!-- ⓯ ADMIN LOGIN -->
+    <div class="page" id="page-admin-login">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><button class="back-btn inv" onclick="goTo('main')"><i class="ti ti-arrow-left"></i></button></div>
+        <h2 style="font-size:18px;font-weight:500;color:var(--color-theme-light);">Administrator login</h2>
+        <p style="font-size:12px;color:rgba(192,221,151,0.6);margin-top:3px;">Manage trackers, sponsors, and system settings</p>
+      </div>
+      <div style="flex:1;padding:20px 16px;display:flex;flex-direction:column;">
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-id-badge" style="font-size:13px"></i> Admin ID</div><input class="field-inp" type="text" placeholder="e.g. ADMIN-001" /></div>
+        <div class="field-group">
+          <div class="field-lbl"><i class="ti ti-lock" style="font-size:13px"></i> Password</div>
+          <div class="pw-wrap"><input class="field-inp" id="apw" type="password" placeholder="Enter password" style="padding-right:38px" /><button class="pw-toggle" onclick="togglePw('apw',this)"><i class="ti ti-eye"></i></button></div>
+        </div>
+        <button class="green-btn" onclick="goTo('admin-dash')"><i class="ti ti-login"></i> Sign in</button>
+        <div style="font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:12px;">Only authorised system administrators</div>
+      </div>
+    </div>
+
+    <!-- ⓰ ABOUT -->
     <div class="page" id="page-about">
       <div class="topbar"><button class="back-btn" onclick="goTo('main')"><i class="ti ti-arrow-left"></i></button><span class="topbar-title">About</span></div>
       <div class="scrollable" style="padding:16px 14px;display:flex;flex-direction:column;gap:14px;">
@@ -601,6 +622,223 @@
             <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;"><i class="ti ti-map-pin" style="color:#3B6D11"></i> Coverage</div>
             <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Currently operational in schools across Tamil Nadu. Each tree is tagged with a unique ID linking it to its location and species.</div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⓱ ADMIN DASHBOARD -->
+    <div class="page" id="page-admin-dash">
+      <div class="dash-header">
+        <div class="dash-topbar"><div><div class="dash-greeting">Welcome back,</div><div class="dash-name">Admin</div></div><div class="avatar" onclick="toggleALogoutDrop()">AD<div class="logout-drop" id="alogout-drop"><div class="dd-item" onclick="goTo('main')"><i class="ti ti-settings" style="font-size:14px;color:var(--color-theme)"></i> Settings</div><div class="dd-item" onclick="goTo('main')" style="border-bottom:none;"><i class="ti ti-logout" style="font-size:14px;color:var(--color-theme)"></i> Sign out</div></div></div></div>
+        <div class="dash-stats">
+          <div class="dash-stat" style="cursor:pointer;" onclick="goTo('admin-trackers')"><div class="dash-stat-label">Trackers</div><div class="dash-stat-val">12</div><div style="font-size:9px;color:#f59e0b;margin-top:3px;">4 waiting for approval</div></div>
+          <div class="dash-stat" style="cursor:pointer;" onclick="goTo('admin-sponsors')"><div class="dash-stat-label">Sponsors</div><div class="dash-stat-val">48</div><div style="font-size:9px;color:#f59e0b;margin-top:3px;">2 waiting for approval</div></div>
+          <div class="dash-stat" style="cursor:pointer;" onclick="goTo('admin-trees')"><div class="dash-stat-label">Trees</div><div class="dash-stat-val">247</div></div>
+        </div>
+      </div>
+      <div class="scrollable" style="flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px;">
+        <div class="section-title" style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Recent activity</div>
+        <div class="recent-row"><div class="recent-dot" style="background:var(--color-theme)"></div><div><div class="recent-id" style="font-size:12px;font-weight:500;">New tracker registered</div><div class="recent-date" style="font-size:11px;color:var(--color-text-secondary);">TRK-2026-042 · 10 min ago</div></div></div>
+        <div class="recent-row"><div class="recent-dot" style="background:var(--color-theme)"></div><div><div class="recent-id" style="font-size:12px;font-weight:500;">Sponsor payment verified</div><div class="recent-date" style="font-size:11px;color:var(--color-text-secondary);">Madhavi I · ₹300 · 2 hrs ago</div></div></div>
+        <div class="recent-row"><div class="recent-dot" style="background:var(--color-theme)"></div><div><div class="recent-id" style="font-size:12px;font-weight:500;">Tree log flagged</div><div class="recent-date" style="font-size:11px;color:var(--color-text-secondary);">625017-02-001 · Needs review · 1 day ago</div></div></div>
+      </div>
+    </div>
+
+    <!-- ⓲ ADMIN TRACKERS -->
+    <div class="page" id="page-admin-trackers">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="back-btn inv" onclick="goTo('admin-dash')"><i class="ti ti-arrow-left"></i></button>
+            <span style="font-size:15px;font-weight:500;color:var(--color-theme-light);">Trackers</span>
+          </div>
+          <span style="font-size:12px;color:rgba(192,221,151,0.5);">12</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.1);font-size:11px;padding:6px;" onclick="goTo('admin-trackers')">Current</button>
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.05);font-size:11px;padding:6px;" onclick="goTo('admin-trackers-prospective')">Prospective</button>
+        </div>
+      </div>
+      <div class="scrollable" style="flex:1;padding:13px 14px;display:flex;flex-direction:column;gap:8px;background:var(--color-theme-dark);">
+        <div class="tracker-tree-card" style="cursor:default;position:relative;padding-right:36px;"><button class="edit-btn" onclick="event.stopPropagation();document.getElementById('delete-confirm-modal').classList.add('open')" style="position:absolute;top:6px;right:6px;background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:4px;"><i class="ti ti-trash"></i></button><div class="ttc-id">TRK-2024-081</div><div class="ttc-name">Ravi K.</div><div class="ttc-loc"><i class="ti ti-map-pin" style="font-size:10px"></i> Anna Nagar</div><div class="ttc-stats"><div class="ttc-stat">Trees <span>23</span></div><div class="ttc-stat">Logs <span>47</span></div><div class="ttc-stat">Active <span style="color:#4ade80;">Yes</span></div></div><div class="ttc-stats" style="margin-top:6px;padding-top:6px;border-top:0.5px solid rgba(255,255,255,0.06);"><div class="ttc-stat">Waiting for approval <span style="color:#f59e0b;">3</span></div><div class="ttc-stat">Accepted <span style="color:#4ade80;">12</span></div></div></div>
+        <div class="tracker-tree-card" style="cursor:default;position:relative;padding-right:36px;"><button class="edit-btn" onclick="event.stopPropagation();document.getElementById('delete-confirm-modal').classList.add('open')" style="position:absolute;top:6px;right:6px;background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:4px;"><i class="ti ti-trash"></i></button><div class="ttc-id">TRK-2023-042</div><div class="ttc-name">Priya S.</div><div class="ttc-loc"><i class="ti ti-map-pin" style="font-size:10px"></i> T. Nagar</div><div class="ttc-stats"><div class="ttc-stat">Trees <span>15</span></div><div class="ttc-stat">Logs <span>32</span></div><div class="ttc-stat">Active <span style="color:#4ade80;">Yes</span></div></div><div class="ttc-stats" style="margin-top:6px;padding-top:6px;border-top:0.5px solid rgba(255,255,255,0.06);"><div class="ttc-stat">Waiting for approval <span style="color:#f59e0b;">1</span></div><div class="ttc-stat">Accepted <span style="color:#4ade80;">8</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- ADMIN TRACKERS PROSPECTIVE -->
+    <div class="page" id="page-admin-trackers-prospective">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="back-btn inv" onclick="goTo('admin-dash')"><i class="ti ti-arrow-left"></i></button>
+            <span style="font-size:15px;font-weight:500;color:var(--color-theme-light);">Prospective trackers</span>
+          </div>
+          <span style="font-size:12px;color:rgba(192,221,151,0.5);">5</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.05);font-size:11px;padding:6px;" onclick="goTo('admin-trackers')">Current</button>
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.1);font-size:11px;padding:6px;" onclick="goTo('admin-trackers-prospective')">Prospective</button>
+        </div>
+      </div>
+      <div class="scrollable" style="flex:1;padding:13px 14px;display:flex;flex-direction:column;gap:8px;background:var(--color-theme-dark);">
+        <div class="tracker-tree-card" style="cursor:default;"><div class="ttc-id">TRK-2026-091</div><div class="ttc-name">Karthik R.</div><div class="ttc-loc"><i class="ti ti-map-pin" style="font-size:10px"></i> Madurai</div><div class="ttc-stats"><div class="ttc-stat">Applied <span>12 Jun 2026</span></div><div class="ttc-stat">Status <span style="color:#f59e0b;">Pending</span></div></div><div style="display:flex;gap:6px;margin-top:8px;"><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#16a34a;" onclick="alert('Tracker application accepted!')"><i class="ti ti-check"></i> Accept</button><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#dc2626;" onclick="alert('Tracker application rejected')"><i class="ti ti-x"></i> Reject</button></div></div>
+        <div class="tracker-tree-card" style="cursor:default;"><div class="ttc-id">TRK-2026-092</div><div class="ttc-name">Meena L.</div><div class="ttc-loc"><i class="ti ti-map-pin" style="font-size:10px"></i> Trichy</div><div class="ttc-stats"><div class="ttc-stat">Applied <span>8 Jun 2026</span></div><div class="ttc-stat">Status <span style="color:#f59e0b;">Pending</span></div></div><div style="display:flex;gap:6px;margin-top:8px;"><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#16a34a;" onclick="alert('Tracker application accepted!')"><i class="ti ti-check"></i> Accept</button><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#dc2626;" onclick="alert('Tracker application rejected')"><i class="ti ti-x"></i> Reject</button></div></div>
+      </div>
+    </div>
+
+    <!-- ⓳ ADMIN SPONSORS -->
+    <div class="page" id="page-admin-sponsors">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="back-btn inv" onclick="goTo('admin-dash')"><i class="ti ti-arrow-left"></i></button>
+            <span style="font-size:15px;font-weight:500;color:var(--color-theme-light);">Sponsors</span>
+          </div>
+          <span style="font-size:12px;color:rgba(192,221,151,0.5);">48</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.1);font-size:11px;padding:6px;" onclick="goTo('admin-sponsors')">Current</button>
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.05);font-size:11px;padding:6px;" onclick="goTo('admin-sponsors-prospective')">Prospective</button>
+        </div>
+      </div>
+      <div class="scrollable" style="flex:1;padding:13px 14px;display:flex;flex-direction:column;gap:8px;background:var(--color-theme-dark);">
+        <div class="tracker-tree-card" style="cursor:default;position:relative;padding-right:36px;"><button class="edit-btn" onclick="event.stopPropagation();document.getElementById('delete-confirm-modal').classList.add('open')" style="position:absolute;top:6px;right:6px;background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:4px;"><i class="ti ti-trash"></i></button><div class="ttc-id">SPN-2024-001</div><div class="ttc-name">Madhavi I.</div><div class="ttc-loc"><i class="ti ti-heart" style="font-size:10px;color:var(--color-theme)"></i> 2 trees · ₹600/mo</div><div class="ttc-stats"><div class="ttc-stat">Since <span>Jan 2024</span></div><div class="ttc-stat">Paid <span>₹8,400</span></div><div class="ttc-stat">Status <span style="color:#4ade80;">Active</span></div></div><div class="ttc-stats" style="margin-top:6px;padding-top:6px;border-top:0.5px solid rgba(255,255,255,0.06);"><div class="ttc-stat">Waiting for approval <span style="color:#f59e0b;">0</span></div><div class="ttc-stat">Accepted <span style="color:#4ade80;">2</span></div></div></div>
+        <div class="tracker-tree-card" style="cursor:default;position:relative;padding-right:36px;"><button class="edit-btn" onclick="event.stopPropagation();document.getElementById('delete-confirm-modal').classList.add('open')" style="position:absolute;top:6px;right:6px;background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:4px;"><i class="ti ti-trash"></i></button><div class="ttc-id">SPN-2025-003</div><div class="ttc-name">Arun P.</div><div class="ttc-loc"><i class="ti ti-heart" style="font-size:10px;color:var(--color-theme)"></i> 1 tree · ₹300/mo</div><div class="ttc-stats"><div class="ttc-stat">Since <span>Mar 2025</span></div><div class="ttc-stat">Paid <span>₹4,500</span></div><div class="ttc-stat">Status <span style="color:#4ade80;">Active</span></div></div><div class="ttc-stats" style="margin-top:6px;padding-top:6px;border-top:0.5px solid rgba(255,255,255,0.06);"><div class="ttc-stat">Waiting for approval <span style="color:#f59e0b;">1</span></div><div class="ttc-stat">Accepted <span style="color:#4ade80;">1</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- ADMIN SPONSORS PROSPECTIVE -->
+    <div class="page" id="page-admin-sponsors-prospective">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="back-btn inv" onclick="goTo('admin-dash')"><i class="ti ti-arrow-left"></i></button>
+            <span style="font-size:15px;font-weight:500;color:var(--color-theme-light);">Prospective sponsors</span>
+          </div>
+          <span style="font-size:12px;color:rgba(192,221,151,0.5);">3</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.05);font-size:11px;padding:6px;" onclick="goTo('admin-sponsors')">Current</button>
+          <button class="green-btn" style="flex:1;background:rgba(255,255,255,0.1);font-size:11px;padding:6px;" onclick="goTo('admin-sponsors-prospective')">Prospective</button>
+        </div>
+      </div>
+      <div class="scrollable" style="flex:1;padding:13px 14px;display:flex;flex-direction:column;gap:8px;background:var(--color-theme-dark);">
+        <div class="tracker-tree-card" style="cursor:default;"><div class="ttc-id">SPN-2026-007</div><div class="ttc-name">Sita R.</div><div class="ttc-loc"><i class="ti ti-heart" style="font-size:10px;color:var(--color-theme)"></i> Interested · 1 tree</div><div class="ttc-stats"><div class="ttc-stat">Applied <span>15 Jun 2026</span></div><div class="ttc-stat">Status <span style="color:#f59e0b;">Pending</span></div></div><div style="display:flex;gap:6px;margin-top:8px;"><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#16a34a;" onclick="alert('Sponsor application accepted!')"><i class="ti ti-check"></i> Accept</button><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#dc2626;" onclick="alert('Sponsor application rejected')"><i class="ti ti-x"></i> Reject</button></div></div>
+        <div class="tracker-tree-card" style="cursor:default;"><div class="ttc-id">SPN-2026-008</div><div class="ttc-name">Vikram K.</div><div class="ttc-loc"><i class="ti ti-heart" style="font-size:10px;color:var(--color-theme)"></i> Interested · 2 trees</div><div class="ttc-stats"><div class="ttc-stat">Applied <span>10 Jun 2026</span></div><div class="ttc-stat">Status <span style="color:#f59e0b;">Pending</span></div></div><div style="display:flex;gap:6px;margin-top:8px;"><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#16a34a;" onclick="alert('Sponsor application accepted!')"><i class="ti ti-check"></i> Accept</button><button class="green-btn" style="flex:1;padding:6px;font-size:11px;background:#dc2626;" onclick="alert('Sponsor application rejected')"><i class="ti ti-x"></i> Reject</button></div></div>
+      </div>
+    </div>
+
+    <!-- ⓴ ADMIN TREES -->
+    <div class="page" id="page-admin-trees">
+      <div class="dash-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="back-btn inv" onclick="goTo('admin-dash')"><i class="ti ti-arrow-left"></i></button>
+            <span style="font-size:15px;font-weight:500;color:var(--color-theme-light);">All trees</span>
+          </div>
+          <span style="font-size:12px;color:rgba(192,221,151,0.5);" id="admin-count-header">247</span>
+        </div>
+      </div>
+      <div style="padding:8px 14px;background:var(--color-theme-dark);">
+        <button class="green-btn" onclick="goTo('admin-add-tree')"><i class="ti ti-plus"></i> Add new tree</button>
+      </div>
+      <div class="main-hero">
+        <div class="search-row">
+          <input class="id-input" id="admin-id" type="text" placeholder="Enter tree ID" oninput="adminSearchById()" />
+          <button class="green-btn" style="padding:7px 12px;border-radius:10px;width:auto;flex-shrink:0;" onclick="adminSearchById()"><i class="ti ti-search"></i></button>
+        </div>
+      </div>
+      <div class="album-filters">
+        <div class="filter-row" style="flex-direction:column;gap:6px;">
+          <select id="admin-pincode" onchange="document.getElementById('admin-id').value='';adminUpdatePlaceOptions();adminApplyFilters()">
+            <option value="">All pincodes</option>
+            <option value="625001">625001</option>
+            <option value="625002">625002</option>
+            <option value="625004">625004</option>
+            <option value="625006">625006</option>
+            <option value="625008">625008</option>
+            <option value="625010">625010</option>
+            <option value="625017">625017</option>
+            <option value="625018">625018</option>
+            <option value="625020">625020</option>
+            <option value="625028">625028</option>
+          </select>
+          <select id="admin-place" onchange="document.getElementById('admin-id').value='';adminApplyFilters()">
+            <option value="">All places</option>
+          </select>
+        </div>
+      </div>
+      <div class="album-container">
+        <div class="album-header">
+          <span class="album-title"><i class="ti ti-photo"></i> Tree album</span>
+          <span class="album-count" id="admin-count">247 trees</span>
+        </div>
+        <div class="album-grid" id="admin-grid"></div>
+      </div>
+    </div>
+
+    <!-- ⓳ ADMIN EDIT TREE -->
+    <div class="page" id="page-admin-edit-tree">
+      <div class="topbar"><button class="back-btn" onclick="goTo('admin-trees')"><i class="ti ti-arrow-left"></i></button><span class="topbar-title">Edit tree</span></div>
+      <div class="scrollable" style="flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:14px;">
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-id-badge" style="font-size:13px"></i> Tree ID</div><input class="field-inp" type="text" id="edit-tree-id" value="625008-01-001" readonly style="background:var(--color-background-secondary);color:var(--color-text-secondary);" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-tag" style="font-size:13px"></i> Name</div><input class="field-inp" type="text" id="edit-tree-name" value="Neem Tree" /></div>
+        <button class="ghost-btn" style="color:#dc2626;border-color:#dc2626;" onclick="document.getElementById('delete-confirm-modal').classList.add('open')"><i class="ti ti-trash"></i> Delete this tree</button>
+        <div style="border-top:0.5px solid var(--color-border-tertiary);margin:4px 0;"></div>
+        <button class="green-btn" onclick="alert('Tree details saved!')"><i class="ti ti-device-floppy"></i> Save changes</button>
+      </div>
+    </div>
+
+    <!-- TRACKER ENROLLMENT FORM -->
+    <div class="page" id="page-tracker-enroll">
+      <div class="topbar"><button class="back-btn" onclick="goTo('main')"><i class="ti ti-arrow-left"></i></button><span class="topbar-title">Tracker enrollment</span></div>
+      <div class="scrollable" style="flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Become a field tracker</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Fill in your details to apply as a tree tracker. Your application will be reviewed by the admin.</div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-user" style="font-size:13px"></i> Full name</div><input class="field-inp" type="text" placeholder="e.g. Ravi K." /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-phone" style="font-size:13px"></i> Phone</div><input class="field-inp" type="tel" placeholder="e.g. 9876543210" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-map-pin" style="font-size:13px"></i> Area / Location</div><input class="field-inp" type="text" placeholder="e.g. Anna Nagar" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-mail" style="font-size:13px"></i> Email (optional)</div><input class="field-inp" type="email" placeholder="you@example.com" /></div>
+        <button class="green-btn" onclick="alert('Application submitted! You will be contacted soon.');goTo('main')"><i class="ti ti-send"></i> Submit application</button>
+      </div>
+    </div>
+
+    <!-- SPONSOR ENROLLMENT FORM -->
+    <div class="page" id="page-sponsor-enroll">
+      <div class="topbar"><button class="back-btn" onclick="goTo('main')"><i class="ti ti-arrow-left"></i></button><span class="topbar-title">Sponsor enrollment</span></div>
+      <div class="scrollable" style="flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Become a sponsor</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);">Support tree maintenance through monthly contributions. Choose a tree to sponsor.</div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-user" style="font-size:13px"></i> Full name</div><input class="field-inp" type="text" placeholder="e.g. Madhavi I." /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-mail" style="font-size:13px"></i> Email</div><input class="field-inp" type="email" placeholder="you@example.com" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-phone" style="font-size:13px"></i> Phone</div><input class="field-inp" type="tel" placeholder="e.g. 9876543210" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-tree" style="font-size:13px"></i> Preferred tree species</div><select class="field-inp" style="cursor:pointer;"><option>Neem</option><option>Peepal</option><option>Banyan</option><option>Mango</option><option>Any</option></select></div>
+        <button class="green-btn" onclick="alert('Enrollment submitted! Thank you for supporting.');goTo('main')"><i class="ti ti-send"></i> Submit enrollment</button>
+      </div>
+    </div>
+
+    <!-- ⓴ ADMIN ADD TREE -->
+    <div class="page" id="page-admin-add-tree">
+      <div class="topbar"><button class="back-btn" onclick="goTo('admin-trees')"><i class="ti ti-arrow-left"></i></button><span class="topbar-title">Add new tree</span></div>
+      <div class="scrollable" style="flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:14px;">
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-id-badge" style="font-size:13px"></i> Tree ID</div><input class="field-inp" type="text" placeholder="e.g. 625008-01-006" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-tag" style="font-size:13px"></i> Name</div><input class="field-inp" type="text" placeholder="e.g. Neem Tree" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-map-pin" style="font-size:13px"></i> Pincode</div><input class="field-inp" type="text" placeholder="e.g. 625008" /></div>
+        <div class="field-group"><div class="field-lbl"><i class="ti ti-building" style="font-size:13px"></i> Location</div><input class="field-inp" type="text" placeholder="e.g. Anna Nagar" /></div>
+        <button class="green-btn" style="background:#7c3aed;" onclick="alert('Tree added successfully!');goTo('admin-trees')"><i class="ti ti-plus"></i> Add tree</button>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="modal-back" id="delete-confirm-modal">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="text-align:center;padding:10px 0;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#fee2e2;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="ti ti-alert-triangle" style="font-size:22px;color:#dc2626;"></i></div>
+          <div style="font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;">Delete this tree?</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:18px;">This action cannot be undone. All logs and data associated with this tree will be permanently removed.</div>
+          <button class="green-btn" style="background:#dc2626;" onclick="alert('Tree deleted');document.getElementById('delete-confirm-modal').classList.remove('open');goTo('admin-trees')"><i class="ti ti-trash"></i> Delete permanently</button>
+          <button class="ghost-btn" style="margin-top:8px" onclick="document.getElementById('delete-confirm-modal').classList.remove('open')">Cancel</button>
         </div>
       </div>
     </div>
@@ -802,6 +1040,10 @@ document.addEventListener('click', function(e) {
   if (sld && !e.target.closest('.savatar')) {
     sld.classList.remove('open');
   }
+  var ald = document.getElementById('alogout-drop');
+  if (ald && !e.target.closest('.avatar')) {
+    ald.classList.remove('open');
+  }
 });
 
 function toggleLogoutDrop() {
@@ -810,6 +1052,10 @@ function toggleLogoutDrop() {
 
 function toggleSLogoutDrop() {
   document.getElementById('slogout-drop').classList.toggle('open');
+}
+
+function toggleALogoutDrop() {
+  document.getElementById('alogout-drop').classList.toggle('open');
 }
 
 // Navigation
@@ -828,13 +1074,19 @@ function goTo(page) {
   document.getElementById('page-'+page).classList.add('active');
   var sb = document.getElementById('sbar');
   sb.className = 'status-bar';
-  if (['main','tracker-login','tracker-dash','tracker-trees'].indexOf(page) > -1) sb.classList.add('dark');
+  if (['main','tracker-login','tracker-dash','tracker-trees','admin-login','admin-dash','admin-trees','admin-edit-tree','admin-add-tree','admin-trackers','admin-sponsors','admin-trackers-prospective','admin-sponsors-prospective','tracker-enroll','sponsor-enroll'].indexOf(page) > -1) sb.classList.add('dark');
   else if (['sponsor-login','sponsor-dash'].indexOf(page) > -1) sb.classList.add('blue');
   document.getElementById('dropdown').classList.remove('open');
+  var alogout = document.getElementById('alogout-drop');
+  if (alogout) alogout.classList.remove('open');
   
   if (page === 'main') {
     updatePlaceOptions();
     applyFilters();
+  }
+  if (page === 'admin-trees') {
+    adminUpdatePlaceOptions();
+    adminApplyFilters();
   }
 }
 
@@ -1013,9 +1265,95 @@ function applyFilters() {
   renderAlbum(pincode, place, searchId);
 }
 
+// Admin page
+function adminSearchById() {
+  document.getElementById('admin-pincode').value = '';
+  adminUpdatePlaceOptions();
+  var id = document.getElementById('admin-id').value.trim();
+  adminRenderAlbum('', '', id);
+}
+
+function adminUpdatePlaceOptions() {
+  var pincode = document.getElementById('admin-pincode').value;
+  var placeSelect = document.getElementById('admin-place');
+  var currentVal = placeSelect.value;
+  var places = [];
+  if (pincode) {
+    albumData.forEach(function(t) {
+      if (t.pincode === pincode && places.indexOf(t.location) === -1) places.push(t.location);
+    });
+  } else {
+    albumData.forEach(function(t) {
+      if (places.indexOf(t.location) === -1) places.push(t.location);
+    });
+  }
+  placeSelect.innerHTML = '<option value="">All places</option>';
+  places.forEach(function(p) {
+    var opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    if (p === currentVal) opt.selected = true;
+    placeSelect.appendChild(opt);
+  });
+}
+
+function adminApplyFilters() {
+  var pincode = document.getElementById('admin-pincode').value;
+  var place = document.getElementById('admin-place').value;
+  var searchId = document.getElementById('admin-id').value.trim();
+  adminRenderAlbum(pincode, place, searchId);
+}
+
+function adminRenderAlbum(pincode, place, searchId) {
+  var grid = document.getElementById('admin-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var filtered = albumData.filter(function(t) {
+    var matchPincode = true, matchPlace = true, matchSearch = true;
+    if (pincode && pincode !== '') matchPincode = t.pincode === pincode;
+    if (place && place !== '') matchPlace = t.location === place;
+    if (searchId && searchId !== '') matchSearch = t.id.indexOf(searchId) > -1;
+    return matchPincode && matchPlace && matchSearch;
+  });
+  var countEl = document.getElementById('admin-count');
+  if (countEl) countEl.textContent = filtered.length + ' trees';
+  var countHead = document.getElementById('admin-count-header');
+  if (countHead) countHead.textContent = filtered.length;
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-trees">No trees found</div>';
+    return;
+  }
+  filtered.forEach(function(t) {
+    var card = document.createElement('div');
+    card.className = 'tree-card';
+    card.onclick = function() {
+      openProfile(t.id);
+    };
+    var photo = document.createElement('div');
+    photo.className = 'tree-photo';
+    photo.style.background = t.bg;
+    photo.innerHTML = '<div class="tree-emoji">' + t.emoji + '</div><div class="tree-location">' + t.location + '</div>';
+    var info = document.createElement('div');
+    info.className = 'tree-info';
+    info.innerHTML =
+      '<div class="tree-id">' + t.id + '</div>' +
+      '<div class="tree-name">' + t.name + '</div>' +
+      '<div class="tree-stats">' +
+        '<span>📍 ' + t.pincode + '</span>' +
+        '<span>📏 ' + t.height + '</span>' +
+        '<span>📐 ' + t.diameter + '</span>' +
+      '</div>';
+    card.appendChild(photo);
+    card.appendChild(info);
+    grid.appendChild(card);
+  });
+}
+
 // Initial render
 updatePlaceOptions();
 applyFilters();
+adminUpdatePlaceOptions();
+adminApplyFilters();
 </script>
 </body>
 </html>
